@@ -1,0 +1,28 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# Visual Studio Code workspace settings
+.vscode/*
+!.vscode/extensions.json
+
+# Test results and logs
+TestResults/
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db
