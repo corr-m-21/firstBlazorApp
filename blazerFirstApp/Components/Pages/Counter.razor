@@ -5,17 +5,35 @@
 
 <h1>Counter</h1>
 
-<p role="status">Current count: @currentCount</p>
+<p role="status">Current count: @(currentCount)</p>
 
 <button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+@if (currentCount > 5)
+{
+    <p> You Win!!</p>
+}
+
+<input @oninput="InputChanged" @bind="message" />
+<button @onclick="() => message = string.Empty"> Clear </button>
+<p>@message</p>
 
 @code {
     private int currentCount = 0;
     [Parameter]
     public int incrementAmount { get; set; } = 1;
+    private string message = " ";
 
     private void IncrementCount()
     {
         currentCount += incrementAmount;
+    }
+
+    void InputChanged(ChangeEventArgs e)
+    {
+        if (e.Value != null)
+        {
+            message = e.Value.ToString();
+        }
     }
 }
